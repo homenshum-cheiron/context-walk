@@ -25,7 +25,7 @@ Tests the decision-critical ledger mechanism from DC-Ledger, "DC-Bench: Does Age
 
 ## Premise check and what this shows
 - Volume (observed, 7-day local transcript scan Dec 18–25 across 948 files, 1,625 user prompts): `1,838` memory/ledger tool calls per week.
-- Expected gain (derived): `-0.034 × 1,838 ≈ -62.7` extra correct recalls/week point estimate, statistically indistinguishable from `0` (`0/3`, `p = 0.25`).
+- Expected gain (derived): `-0.034 × 1,838 ≈ -62.5` extra correct recalls/week point estimate, statistically indistinguishable from `0` (`0/3`, `p = 0.25`).
 - Expected harm (derived): wrong-but-confident rate `1/44` (`2.3%`) in `dc_ledger` vs `1/44` (`2.3%`) in `flat` -> `0.0` wrong-but-confident recalls/week derived delta.
 - What happened: the ledger appended rows to all `44` packets, but the appended rows mostly restated rules already present in the flat top-10 or surfaced neighbouring rules from other records. On the `3` discordant losses, the ledger answer kept a stale precondition or dropped a secondary detail that the flat answer included. Four questions in both arms are answerable only from run-ledger rows that are not part of the retrieval corpus, so both arms missed them equally.
 - Limits: one answer and one grade per item; answerer and grader are the same model family; offline ledger extraction uses lexical/rule heuristics rather than the paper's LLM field selection over agent trajectories; the holdout has 12 questions, below the ~15–20 target, because 8 candidates were dropped in verification/freeze.
